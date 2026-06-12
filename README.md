@@ -7,7 +7,7 @@
 
 ## Overview
 
-This guide explains how to set up **Ace Link** on macOS using Docker and stream live content via a media player such as VLC.
+This guide explains how to set up **Ace Link** on macOS using Docker and stream live sports content via media players such as VLC.
 
 ---
 
@@ -15,9 +15,9 @@ This guide explains how to set up **Ace Link** on macOS using Docker and stream 
 
 ### 1. Docker Desktop
 
-Ensure that **Docker Desktop** is installed and running on your system, as Ace Link depends on Docker for backend services.
+Ensure Docker Desktop is installed and running on your system, as Ace Link depends on Docker for backend services.
 
-Download Docker Desktop from the official website and complete the installation before proceeding.
+Download and install Docker Desktop from the official website before proceeding.
 
 ---
 
@@ -39,7 +39,7 @@ Start the Ace Link service using the following command:
 docker run --platform=linux/amd64 --rm -p 6878:6878 blaiseio/acelink
 ```
 
-> **Important:** This process must remain active while streaming. Do not close the terminal session.
+> **Important:** Keep this terminal session running while streaming. Do not close it.
 
 ---
 
@@ -47,15 +47,25 @@ docker run --platform=linux/amd64 --rm -p 6878:6878 blaiseio/acelink
 
 ### Step 1: Obtain Content ID
 
-Search for the desired event and retrieve the **Content ID** from:
+Search for the desired live event or channel and retrieve the **Content ID** from:
 
 - https://search-ace.stream
+
+For better streaming selection, you may consider searching for the following sports channels:
+
+- FOX Sports 1 HD [US] *(Recommended for FIFA World Cup live matches)*
+- FOX Sports HD [US]
+- beIN Sports 1 HD [Middle East]
+- Sky Sports Main Event [UK]
+- ESPN HD [US / International coverage]
+
+> ⚠️ Channel availability may vary depending on region and stream source.
 
 ---
 
 ### Step 2: Launch VLC Media Player
 
-Open **VLC Media Player** on your macOS device.
+Open **VLC Media Player** on macOS.
 
 ---
 
@@ -77,7 +87,9 @@ Enter the following URL in VLC, replacing `YOUR_CONTENT_ID` with the actual Cont
 http://localhost:6878/ace/getstream?id=YOUR_CONTENT_ID
 ```
 
-#### Example:
+---
+
+### Example
 
 ```text
 http://localhost:6878/ace/getstream?id=1234567890abcdef
@@ -94,8 +106,8 @@ Click **Open** to begin streaming the live content.
 ## Troubleshooting
 
 ### Docker Service Not Running
-- Confirm Docker Desktop is active
-- Verify running containers:
+- Ensure Docker Desktop is running
+- Verify with:
 ```bash
 docker ps
 ```
@@ -104,13 +116,13 @@ docker ps
 
 ### Stream Not Loading
 - Validate the Content ID
-- Restart the Docker container if required
+- Restart the Docker container if needed
 
 ---
 
 ### VLC Playback Issues
-- Ensure port `6878` is not blocked or in use
-- Restart VLC and retry the stream
+- Ensure port `6878` is not blocked or already in use
+- Restart VLC and retry
 
 ---
 
@@ -126,8 +138,8 @@ docker run --platform=linux/amd64 --rm -p 6878:6878 blaiseio/acelink
 docker ps
 ```
 
-### Stop Running Container
-Terminate the process using:
+### Stop Container
+Press:
 ```text
 Ctrl + C
 ```
@@ -140,12 +152,10 @@ Ctrl + C
 http://localhost:6878/ace/getstream?id=<CONTENT_ID>
 ```
 
-Replace `<CONTENT_ID>` with the identifier obtained from the source platform.
-
 ---
 
 ## Notes
 
-- The Docker container must remain running during streaming sessions.
-- A stable internet connection is required for uninterrupted playback.
-- Compatible media players include VLC, MPV, and IINA.
+- The Docker container must remain running during streaming sessions
+- A stable internet connection is required for uninterrupted playback
+- Supported media players: VLC, MPV, IINA
