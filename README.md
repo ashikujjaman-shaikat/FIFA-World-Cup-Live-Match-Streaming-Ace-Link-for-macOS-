@@ -53,8 +53,14 @@ Search for the desired live event or channel and retrieve the **Content ID** fro
 
 For better streaming selection, you may consider searching for the following sports channels:
 
-- FOX Sports 1 HD [US] *(Recommended for FIFA World Cup live matches)*
+- FOX Sports 1 HD [US] 
 - FOX Sports HD [US]
+- **BeIN Sports 1 [BE]** *(Recommended for FIFA World Cup live matches)*  
+  - Channel ID: `bba1905fcd1c4975aec544047bf8e4cd23ce3fe0`
+- BeIN Sports 2 [BE]
+- BeIN Sports 3 [BE]
+- beIN SPORTS HABER [TR]
+- BeIN Movies Turk
 - beIN Sports 1 HD [Middle East]
 - Sky Sports Main Event [UK]
 - ESPN HD [US / International coverage]
